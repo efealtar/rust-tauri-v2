@@ -1,0 +1,33 @@
+[package]
+name = "tauri-app"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "tauri_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+# 1. Force the build tool to version 2.0.0
+tauri-build = { version = "=2.0.0", features = [] }
+# 2. CRITICAL FIX: Force the internal utils to match the build tool
+tauri-utils = { version = "=2.0.0" }
+
+[dependencies]
+# 3. Force the main library to version 2.0.0
+tauri = { version = "=2.0.0", features = [] }
+# 4. CRITICAL FIX: Force the internal utils here as well
+tauri-utils = { version = "=2.0.0" }
+
+tauri-plugin-opener = "=2.0.0"
+tauri-plugin-shell = "2"
+
+# JSON handling
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Database dependencies
+sqlx = { version = "0.8", features = ["runtime-tokio", "mysql"] }
+tokio = { version = "1", features = ["full"] }
